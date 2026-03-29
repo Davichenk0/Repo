@@ -1,0 +1,125 @@
+.devices {
+  padding: 40px 20px;
+}
+
+.devices h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  color: #333;
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  text-align: center;
+  border: 1px solid #f5c6cb;
+}
+
+.loading, .no-devices {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #666;
+  padding: 30px;
+}
+
+.device-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.device-item {
+  background: linear-gradient(135deg, #ffffff, #f3f3f3);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-left: 5px solid #007BFF;
+}
+
+.device-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.device-info h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 1.3rem;
+}
+
+.device-info p {
+  margin: 8px 0;
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.device-info strong {
+  color: #333;
+}
+
+/* Volver a Manage */
+.back-btn {
+  background-color: #6c757d;
+  margin: 20px;
+  display: inline-block;
+}
+
+.back-btn:hover {
+  background-color: #5a6268;
+}
+
+/* Botón admin */
+.admin-btn {
+  display: block;
+  margin: 30px auto;
+  padding: 12px 30px;
+  font-size: 1rem;
+  background-color: #007BFF;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.admin-btn:hover {
+  background-color: #0056b3;
+}
+
+.admin-btn:active {
+  transform: scale(0.98);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .devices {
+    padding: 20px 10px;
+  }
+
+  .device-list {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .devices h2 {
+    font-size: 1.5rem;
+  }
+
+  .device-item {
+    padding: 15px;
+  }
+
+  .device-info p {
+    font-size: 0.9rem;
+  }
+}

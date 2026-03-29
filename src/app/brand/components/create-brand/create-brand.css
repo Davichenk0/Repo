@@ -1,0 +1,112 @@
+/* Fondo general */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: montserrat;
+    background: linear-gradient(150deg, #58aed6, #6C3483);
+    height: 100vh;
+}
+
+/* Contenedor principal */
+.brand-form {
+    background: #ffffff;
+    border-radius: 25px;
+    padding: 30px;          
+    max-width: 600px;      
+    margin: 0 auto;        
+}
+
+/* Título */
+.brand-form h1 {
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Campo genérico */
+.brand-field {
+    position: relative;
+    margin: 30px;
+}
+
+/* Inputs y textarea */
+.brand-field input,
+.brand-field textarea {
+    width: 100%;
+    padding: 0 5px;
+    font-size: 16px;
+    border: none;
+    background: none;
+    outline: none;
+}
+
+/* Altura específica */
+.brand-field input {
+    height: 40px;
+}
+
+.brand-field textarea {
+    resize: none;
+    padding-top: 10px;
+    min-height: 50px;
+}
+
+/* Label flotante */
+.brand-field label {
+    position: absolute;
+    top: 35%;
+    left: 5px;
+    color: #adadad;
+    transform: translateY(-50%);
+    font-size: 16px;
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+/* Línea animada */
+.brand-field span::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: #6C3483;
+    transition: 0.5s;
+}
+
+/* Animación label */
+.brand-field input:focus ~ label,
+.brand-field input:valid ~ label,
+.brand-field textarea:focus ~ label,
+.brand-field textarea:valid ~ label {
+    top: -5px;
+    color: #000a92;
+}
+
+/* Animación línea */
+.brand-field input:focus ~ span::before,
+.brand-field input:valid ~ span::before,
+.brand-field textarea:focus ~ span::before,
+.brand-field textarea:valid ~ span::before {
+    width: 100%;
+}
+
+/* Botón */
+.brand-submit {
+    width: 100%;
+    border: none;
+    background: #6C3483;
+    border-radius: 25px;
+    font-size: 18px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: 0.3s;
+    padding: 12px;       
+    font-weight: bold;
+}
+
+/* Hover botón */
+.brand-submit:hover {
+    background: #512e75;
+}

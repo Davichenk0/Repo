@@ -1,0 +1,37 @@
+<div class="manage-container">
+  <h1 class="manage-title">Gestión de Catálogo</h1>
+  
+  <div class="cards-grid">
+    @for (menuOption of menu; track $index) {
+      <a [routerLink]="menuOption.route" class="card-link">
+        <div class="card">
+          <div class="card-icon">
+            @switch(menuOption.label) {
+              @case('Category') {
+                <span class="icon-category">📁</span>
+              }
+              @case('Brand') {
+                <span class="icon-brand">🏷️</span>
+              }
+              @case('Device') {
+                <span class="icon-device">📱</span>
+              }
+              @default {
+                <span class="icon-default">📌</span>
+              }
+            }
+          </div>
+          <div class="card-content">
+            <h2>{{ menuOption.label }}</h2>
+            <p>Gestionar {{ 
+              menuOption.label === 'Category' ? 'categorías' : 
+              menuOption.label === 'Brand' ? 'marcas' : 
+              'dispositivos' 
+            }}</p>
+          </div>
+          <div class="card-arrow">→</div>
+        </div>
+      </a>
+    }
+  </div>
+</div>

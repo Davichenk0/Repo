@@ -1,0 +1,45 @@
+<div class="category-form">
+  <h1>Create Category</h1>
+
+  <!-- Mensaje de éxito -->
+  <div class="alert alert-success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- Mensaje de error -->
+  <div class="alert alert-error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <form #formCategoria="ngForm" (ngSubmit)="onSubmit()">
+
+    <div class="category-field">
+      <input 
+        type="text" 
+        name="nombre" 
+        [(ngModel)]="category.name" 
+        required
+        [disabled]="loading">
+      <label>Category Name</label>
+      <span></span>
+    </div>
+
+    <div class="category-field">
+      <textarea 
+        name="descripcion" 
+        [(ngModel)]="category.description" 
+        required
+        [disabled]="loading"></textarea>
+      <label>Description</label>
+      <span></span>
+    </div>
+
+    <button
+      type="submit" 
+      class="category-submit"
+      [disabled]="!formCategoria.valid || loading">
+      {{ loading ? 'Guardando...' : 'Save' }}
+    </button>
+
+  </form>
+</div>

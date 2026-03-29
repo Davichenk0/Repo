@@ -1,0 +1,16 @@
+<button class="admin-btn back-btn" routerLink="/manage">← Back to Manage</button>
+
+<div class="brands">
+  <h2>List of Categories</h2>
+  <div class="brand-list"></div>
+
+  @for (categoryItem of categories$ | async; track $index) {
+  <label class="brand-item">
+    <p>{{categoryItem.name}}</p>
+  </label>
+
+  }
+
+  <!-- BOTÓN -->
+  <button class="admin-btn" (click)="openModal()">Add Category</button>
+</div>

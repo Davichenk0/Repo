@@ -1,0 +1,16 @@
+<h2 mat-dialog-title>{{ product.nombre }}</h2>
+<mat-dialog-content class="d-flex gap-3">
+  <h2>Iphone 17 Pro</h2>
+    <p class="precio">$6,500,000</p>
+    <img src="/frontend/StoreApp/public/Celulares/Iphone17ProMax.png" class="principal">
+    <ul>
+      <li><strong>RAM:</strong> 8 GB</li>
+      <li><strong>Almacenamiento:</strong> 512 GB</li>
+      <li><strong>Cámara:</strong> 50 MP</li>
+      <li><strong>Batería:</strong> 3900 mAh</li>
+    </ul>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cerrar</button>
+  <button mat-flat-button color="primary">Comprar</button>
+</mat-dialog-actions>

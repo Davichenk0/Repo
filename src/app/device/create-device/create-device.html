@@ -1,0 +1,143 @@
+<div class="device-form">
+  <h1>Create Device</h1>
+
+  <!-- Mensaje de éxito -->
+  <div class="alert alert-success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- Mensaje de error -->
+  <div class="alert alert-error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <form #formDevice="ngForm" (ngSubmit)="onSubmit()">
+
+    <div class="device-field">
+      <input 
+        type="text"
+        name="name"
+        [(ngModel)]="device.name"
+        required
+        [disabled]="loading">
+      <label>Device Name</label>
+      <span></span>
+    </div>
+
+    <div class="device-field category-field">
+      <select 
+        name="categoryId"
+        [(ngModel)]="device.categoryId"
+        required
+        [disabled]="loading">
+        <option value="" disabled>Select Category</option>
+        <option *ngFor="let c of categories" [value]="c.id">
+          {{ c.name }}
+        </option>
+      </select>
+      <label>Category</label>
+      <span></span>
+    </div>
+
+    <div class="device-field brand-field">
+      <select 
+        name="brandId"
+        [(ngModel)]="device.brandId"
+        required
+        [disabled]="loading">
+        <option value="" disabled>Select Brand</option>
+        <option *ngFor="let b of brands" [value]="b.id">
+          {{ b.name }}
+        </option>
+      </select>
+      <label>Brand</label>
+      <span></span>
+    </div>
+
+    <div class="device-field">
+      <input 
+        type="number" 
+        name="memory" 
+        [(ngModel)]="device.memory" 
+        required
+        [disabled]="loading">
+      <label>Storage (GB)</label>
+      <span></span>
+    </div>
+
+    <div class="device-field">
+      <input 
+        type="number" 
+        name="ram" 
+        [(ngModel)]="device.ram" 
+        required
+        [disabled]="loading">
+      <label>RAM (GB)</label>
+      <span></span>
+    </div>
+
+    <div class="device-field">
+      <input 
+        type="number" 
+        name="camera" 
+        [(ngModel)]="device.camera" 
+        required
+        [disabled]="loading">
+      <label>Camera (MP)</label>
+      <span></span>
+    </div>
+
+    <div class="device-field">
+      <input 
+        type="number" 
+        name="price" 
+        [(ngModel)]="device.price" 
+        step="0.01"
+        required
+        [disabled]="loading">
+      <label>Price</label>
+      <span></span>
+    </div>
+
+    <div class="device-field">
+      <input 
+        type="number" 
+        step="0.1" 
+        name="screenSize" 
+        [(ngModel)]="device.screenSize" 
+        required
+        [disabled]="loading">
+      <label>Screen Size (inches)</label>
+      <span></span>
+    </div>
+
+    <div class="device-field">
+      <input 
+        type="number" 
+        name="battery" 
+        [(ngModel)]="device.battery" 
+        required
+        [disabled]="loading">
+      <label>Battery (mAh)</label>
+      <span></span>
+    </div>
+
+    <div class="device-field">
+      <input 
+        type="text" 
+        name="image" 
+        [(ngModel)]="device.image"
+        [disabled]="loading">
+      <label>Image URL</label>
+      <span></span>
+    </div>
+
+    <button 
+      type="submit"
+      class="device-submit"
+      [disabled]="!formDevice.valid || loading">
+      {{ loading ? 'Guardando...' : 'Save' }}
+    </button>
+
+  </form>
+</div>

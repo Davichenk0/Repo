@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="login.css">
+  <title>Login</title>
+</head>
+
+<body>
+
+  <div class="form">
+    <h1>Sign in</h1>
+    <form (ngSubmit)="login()">
+      <div class="username">
+        <input type="text" type="email" [(ngModel)]="email" name="email" required>
+        <label>User</label>
+      </div>
+      <div class="password">
+        <input type="password" [(ngModel)]="password" name="password" required>
+        <label>Password</label>
+      </div>
+      <div class="remember">Forgot the password?</div>
+      <input type="submit" value="Login">
+    </form>
+  </div>
+
+</body>
+
+</html>

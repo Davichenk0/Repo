@@ -1,0 +1,17 @@
+<button class="admin-btn back-btn" routerLink="/manage">← Back to Manage</button>
+  <div class="brands">
+
+  <h2>List of Brands</h2>
+
+  <div class="brand-list">
+
+    @for (item of brands$ | async; track $index) {
+      <label class="brand-item">
+        <p>{{item.name}}</p>
+      </label>
+    }
+
+  </div>
+
+    <button class="admin-btn" (click)="openModal()">Add Brand</button>
+  </div>

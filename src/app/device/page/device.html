@@ -1,0 +1,39 @@
+<button class="admin-btn back-btn" routerLink="/manage">← Back to Manage</button>
+
+<div class="devices">
+  <h2>List of Devices</h2>
+  
+  @if (errorMessage) {
+    <div class="error-message">{{ errorMessage }}</div>
+  }
+
+  @if (loading) {
+    <p class="loading">Loading devices...</p>
+  } @else if (devices && devices.length > 0) {
+    <div class="device-list">
+      @for (deviceItem of devices; track deviceItem.deviceId) {
+      <div class="device-item">
+        <div class="device-info">
+          <h3>{{ deviceItem.name }}</h3>
+          <p><strong>Brand ID:</strong> {{ deviceItem.brandId }}</p>
+          <p><strong>Category ID:</strong> {{ deviceItem.categoryId }}</p>
+          <p><strong>Memory:</strong> {{ deviceItem.memory }} GB</p>
+          <p><strong>RAM:</strong> {{ deviceItem.ram }} GB</p>
+          <p><strong>Camera:</strong> {{ deviceItem.camera }} MP</p>
+          <p><strong>Price:</strong> ${{ deviceItem.price }}</p>
+          <p><strong>Screen Size:</strong> {{ deviceItem.screenSize }}"</p>
+          <p><strong>Battery:</strong> {{ deviceItem.battery }} mAh</p>
+          @if (deviceItem.image) {
+            <p><strong>Image URL:</strong> {{ deviceItem.image }}</p>
+          }
+        </div>
+      </div>
+      }
+    </div>
+  } @else {
+    <p class="no-devices">No devices found. Create the first one!</p>
+  }
+
+  <!-- BOTÓN -->
+  <button class="admin-btn" (click)="openModal()">Add Device</button>
+</div>

@@ -1,0 +1,48 @@
+<div class="brand-form">
+  <h1>Create Brand</h1>
+
+  <!-- Mensaje de éxito -->
+  <div class="alert alert-success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- Mensaje de error -->
+  <div class="alert alert-error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <form #brandForm="ngForm" (ngSubmit)="onSubmit()">
+
+    <!-- Nombre -->
+    <div class="brand-field">
+      <input 
+        type="text" 
+        name="name"
+        [(ngModel)]="brand.name"
+        required
+        [disabled]="loading">
+      <label>Brand Name</label>
+      <span></span>
+    </div>
+
+    <!-- Descripción -->
+    <div class="brand-field">
+      <textarea 
+        name="description"
+        [(ngModel)]="brand.description"
+        required
+        [disabled]="loading"></textarea>
+      <label>Description</label>
+      <span></span>
+    </div>
+
+    <!-- Botón -->
+    <button
+      type="submit"
+      class="brand-submit"
+      [disabled]="!brandForm.valid || loading">
+      {{ loading ? 'Guardando...' : 'Save' }}
+    </button>
+
+  </form>
+</div>
