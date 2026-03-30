@@ -25,7 +25,7 @@ export class CreateDevice implements OnInit {
     price: 0,
     screenSize: 0,
     battery: 0,
-    image: ''
+    imageURL: ''
   };
 
   categories: any[] = [];
@@ -33,6 +33,7 @@ export class CreateDevice implements OnInit {
   loading: boolean = false;
   successMessage: string = '';
   errorMessage: string = '';
+  selectedFile!: File;
 
   constructor(
     private deviceService: DeviceService,
@@ -78,29 +79,56 @@ export class CreateDevice implements OnInit {
       price: this.device.price,
       screenSize: this.device.screenSize,
       battery: this.device.battery,
-      image: this.device.image
+      imageURL: this.device.imageURL
     };
 
+    const formData = new FormData();
+
+  formData.append('name', deviceData.name);
+  formData.append('categoryId', deviceData.categoryId);
+  formData.append('brandId', deviceData.brandId);
+  formData.append('memory', deviceData.memory.toString());
+  formData.append('ram', deviceData.ram.toString());
+  formData.append('camera', deviceData.camera.toString());
+  formData.append('price', deviceData.price.toString());
+  formData.append('screenSize', deviceData.screenSize.toString());
+  formData.append('battery', deviceData.battery.toString());
+
+  // 🔥 clave: nombre debe ser igual al DTO
+  formData.append('imagen', this.selectedFile);
+
+debugger
     console.log('Enviando dispositivo:', deviceData);
     console.log('Token actual:', localStorage.getItem('token') ? 'Presente' : 'NO PRESENTE');
 
-    this.deviceService.createDevice(deviceData as DeviceDTO).subscribe({
-      next: (response) => {
-        console.log('Respuesta exitosa:', response);
-        this.successMessage = 'Dispositivo creado exitosamente';
-        this.resetForm();
-        this.loading = false;
-        // Cerrar el modal después de crear el dispositivo
-        setTimeout(() => {
-          this.dialogRef.close(response);
-        }, 1500);
-      },
-      error: (error) => {
-        console.error('Error en la solicitud:', error);
-        this.errorMessage = error.error?.message || 'Error al crear el dispositivo. Intenta de nuevo.';
-        this.loading = false;
-      }
-    });
+     this.deviceService.createDevice(formData).subscribe({
+    next: () => {
+      this.successMessage = 'Device creado correctamente';
+      this.loading = false;
+    },
+    error: () => {
+      this.errorMessage = 'Error al crear el device';
+      this.loading = false;
+    }
+  });
+
+    // this.deviceService.createDevice(deviceData as DeviceDTO).subscribe({
+    //   next: (response) => {
+    //     console.log('Respuesta exitosa:', response);
+    //     this.successMessage = 'Dispositivo creado exitosamente';
+    //     this.resetForm();
+    //     this.loading = false;
+    //     // Cerrar el modal después de crear el dispositivo
+    //     setTimeout(() => {
+    //       this.dialogRef.close(response);
+    //     }, 1500);
+    //   },
+    //   error: (error) => {
+    //     console.error('Error en la solicitud:', error);
+    //     this.errorMessage = error.error?.message || 'Error al crear el dispositivo. Intenta de nuevo.';
+    //     this.loading = false;
+    //   }
+    // });
   }
 
   resetForm(): void {
@@ -115,9 +143,16 @@ export class CreateDevice implements OnInit {
       price: 0,
       screenSize: 0,
       battery: 0,
-      image: ''
+      imageURL: ''
     };
     this.successMessage = '';
     this.errorMessage = '';
   }
+
+  onFileSelected(event: any): void {
+  const file = event.target.files[0];
+  if (file) {
+    this.selectedFile = file;
+  }
+}
 }

@@ -7,11 +7,8 @@
     <div class="error-message">{{ errorMessage }}</div>
   }
 
-  @if (loading) {
-    <p class="loading">Loading devices...</p>
-  } @else if (devices && devices.length > 0) {
     <div class="device-list">
-      @for (deviceItem of devices; track deviceItem.deviceId) {
+      @for (deviceItem of devices$ | async; track deviceItem.deviceId) {
       <div class="device-item">
         <div class="device-info">
           <h3>{{ deviceItem.name }}</h3>
@@ -23,16 +20,13 @@
           <p><strong>Price:</strong> ${{ deviceItem.price }}</p>
           <p><strong>Screen Size:</strong> {{ deviceItem.screenSize }}"</p>
           <p><strong>Battery:</strong> {{ deviceItem.battery }} mAh</p>
-          @if (deviceItem.image) {
-            <p><strong>Image URL:</strong> {{ deviceItem.image }}</p>
-          }
+
+            <img [src]="deviceItem.imageURL" style="width: stretch;" alt="{{ deviceItem.name }} image" class="device-image">
+
         </div>
       </div>
       }
     </div>
-  } @else {
-    <p class="no-devices">No devices found. Create the first one!</p>
-  }
 
   <!-- BOTÓN -->
   <button class="admin-btn" (click)="openModal()">Add Device</button>

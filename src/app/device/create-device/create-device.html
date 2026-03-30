@@ -31,7 +31,7 @@
         required
         [disabled]="loading">
         <option value="" disabled>Select Category</option>
-        <option *ngFor="let c of categories" [value]="c.id">
+        <option *ngFor="let c of categories" [value]="c.categoryId">
           {{ c.name }}
         </option>
       </select>
@@ -46,7 +46,7 @@
         required
         [disabled]="loading">
         <option value="" disabled>Select Brand</option>
-        <option *ngFor="let b of brands" [value]="b.id">
+        <option *ngFor="let b of brands" [value]="b.brandId">
           {{ b.name }}
         </option>
       </select>
@@ -123,14 +123,15 @@
     </div>
 
     <div class="device-field">
-      <input 
-        type="text" 
-        name="image" 
-        [(ngModel)]="device.image"
-        [disabled]="loading">
-      <label>Image URL</label>
-      <span></span>
-    </div>
+  <input 
+    type="file"
+    name="imagen"
+    (change)="onFileSelected($event)"
+    accept="image/*"
+    [disabled]="loading">
+  <label>Image</label>
+  <span></span>
+</div>
 
     <button 
       type="submit"

@@ -19,7 +19,7 @@ export class DeviceService {
     return this.http.get<DeviceDTO[]>(API_URL + 'device');
   }
 
-   createDevice(device: DeviceDTO): Observable<DeviceDTO> {
+   createDevice(device: FormData): Observable<DeviceDTO> {
     return this.http.post<DeviceDTO>(API_URL + 'device', device);
   }
 

@@ -1,13 +1,13 @@
 export interface DeviceDTO {
-  deviceId: String;
+  deviceId: string;
   name: string;
-  categoryId: String;
-  brandId: String;
+  categoryId: string;
+  brandId: string;
   memory: number;
   ram: number;
   camera: number;
   price: number;
   screenSize: number;
   battery: number;
-  image: string;
+  imageURL: string;
 }

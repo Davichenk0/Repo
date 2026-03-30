@@ -6,6 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { DeviceDTO } from '../../model/deviceDTO';
 import { DeviceService } from '../../../shared/services/device-service';
 import { RouterLink } from '@angular/router';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-device',
@@ -18,6 +19,7 @@ export class DeviceComponent implements OnInit {
   devices: DeviceDTO[] = [];
   loading: boolean = true;
   errorMessage: string = '';
+  devices$!: Observable<DeviceDTO[]>;
 
   constructor(private deviceService: DeviceService, private dialog: MatDialog) {}
 
@@ -28,18 +30,8 @@ export class DeviceComponent implements OnInit {
   loadDevices(): void {
     this.loading = true;
     this.errorMessage = '';
-    this.deviceService.getAll().subscribe({
-      next: (data) => {
-        console.log('Dispositivos cargados:', data);
-        this.devices = data;
-        this.loading = false;
-      },
-      error: (error) => {
-        console.error('Error al cargar dispositivos:', error);
-        this.errorMessage = 'Error loading devices';
-        this.loading = false;
-      }
-    });
+
+    this.devices$ = this.deviceService.getAll();
   }
 
   openModal() {
